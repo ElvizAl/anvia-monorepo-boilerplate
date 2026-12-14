@@ -17,5 +17,5 @@
   "env": {
     "builtin": true
   },
-  "ignorePatterns": ["**/dist/**"]
+  "ignorePatterns": ["**/dist/**", "**/generated/**"]
 }

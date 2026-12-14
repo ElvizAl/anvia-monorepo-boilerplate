@@ -12,6 +12,7 @@ It provides three workspace packages ready to wire together: an agent package (`
 | `apps/api`        | Hono, Zod, `@hono/zod-validator`                   |
 | `apps/web`        | React, Vite, Tailwind CSS, TanStack Router         |
 | `packages/agents` | `@anvia/core`, `@anvia/openai` (via OpenRouter)    |
+| `packages/db`     | Prisma ORM v7, PostgreSQL (`@prisma/adapter-pg`)   |
 | `packages/ui`     | shadcn/ui (`@base-ui/react`, Neutral, Tailwind v4) |
 | Code quality      | TypeScript, oxlint, oxfmt                          |
 
@@ -26,6 +27,11 @@ anvia-monorepo/
 │   ├── agents/               Agent package skeleton
 │   │   └── src/
 │   │       └── index.ts      runAgent()
+│   ├── db/                   Database package (`@anvia/db`, Prisma ORM v7 + PostgreSQL)
+│   │   ├── prisma/
+│   │   │   └── schema.prisma Prisma schema
+│   │   ├── prisma.config.ts  Prisma v7 config
+│   │   └── src/              Prisma client & exports
 │   └── ui/                   Shared UI components (`@anvia/ui`, shadcn/ui Base UI + Neutral)
 │       └── src/
 │           ├── components/   shadcn/ui components
@@ -79,10 +85,15 @@ console.log(await stream.text);
 
 Run these from the repo root.
 
-| Command                             | What it does              |
-| ----------------------------------- | ------------------------- |
-| `pnpm dev`                          | Run every app in dev mode |
-| `pnpm build`                        | Build every app           |
-| `pnpm typecheck`                    | Type-check every package  |
-| `pnpm lint` / `pnpm lint:fix`       | Lint with oxlint          |
-| `pnpm format` / `pnpm format:check` | Format with oxfmt         |
+| Command                             | What it does                         |
+| ----------------------------------- | ------------------------------------ |
+| `pnpm dev`                          | Run every app in dev mode            |
+| `pnpm build`                        | Build every app                      |
+| `pnpm typecheck`                    | Type-check every package             |
+| `pnpm lint` / `pnpm lint:fix`       | Lint with oxlint                     |
+| `pnpm format` / `pnpm format:check` | Format with oxfmt                    |
+| `pnpm db:generate`                  | Generate Prisma Client               |
+| `pnpm db:migrate`                   | Run Prisma migrations in dev         |
+| `pnpm db:deploy`                    | Apply pending Prisma migrations      |
+| `pnpm db:push`                      | Push Prisma schema without migration |
+| `pnpm db:studio`                    | Open Prisma Studio                   |
