@@ -2,7 +2,7 @@
   "name": "anvia-monorepo",
   "private": true,
   "scripts": {
-    "dev": "pnpm -r --parallel dev",
+    "dev": "dotenv -e .env -- pnpm -r --parallel dev",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
     "lint": "oxlint",
@@ -11,6 +11,7 @@
     "format:check": "oxfmt --check"
   },
   "devDependencies": {
+    "dotenv-cli": "^11.1.0",
     "oxfmt": "^0.73.0",
     "oxlint": "^1.88.0"
   },

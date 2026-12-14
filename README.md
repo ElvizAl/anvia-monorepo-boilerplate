@@ -6,13 +6,14 @@ It provides three workspace packages ready to wire together: an agent package (`
 
 ## Tech stack
 
-| Part              | Tools                                           |
-| ----------------- | ----------------------------------------------- |
-| Monorepo          | pnpm workspaces                                 |
-| `apps/api`        | Hono, Zod, `@hono/zod-validator`                |
-| `apps/web`        | React, Vite, Tailwind CSS, TanStack Router      |
-| `packages/agents` | `@anvia/core`, `@anvia/openai` (via OpenRouter) |
-| Code quality      | TypeScript, oxlint, oxfmt                       |
+| Part              | Tools                                              |
+| ----------------- | -------------------------------------------------- |
+| Monorepo          | pnpm workspaces                                    |
+| `apps/api`        | Hono, Zod, `@hono/zod-validator`                   |
+| `apps/web`        | React, Vite, Tailwind CSS, TanStack Router         |
+| `packages/agents` | `@anvia/core`, `@anvia/openai` (via OpenRouter)    |
+| `packages/ui`     | shadcn/ui (`@base-ui/react`, Neutral, Tailwind v4) |
+| Code quality      | TypeScript, oxlint, oxfmt                          |
 
 ## Project structure
 
@@ -22,9 +23,15 @@ anvia-monorepo/
 │   ├── api/                  Backend (Hono) — http://localhost:3000
 │   └── web/                  Frontend (React + Vite) — http://localhost:5173
 ├── packages/
-│   └── agents/               Agent package skeleton
+│   ├── agents/               Agent package skeleton
+│   │   └── src/
+│   │       └── index.ts      runAgent()
+│   └── ui/                   Shared UI components (`@anvia/ui`, shadcn/ui Base UI + Neutral)
 │       └── src/
-│           └── index.ts      runAgent()
+│           ├── components/   shadcn/ui components
+│           ├── hooks/        UI hooks
+│           ├── lib/          utils & highlighter
+│           └── styles/       globals.css (Tailwind v4 theme tokens)
 ├── .env.example              API key for the agent
 └── package.json              root scripts
 ```
@@ -51,6 +58,8 @@ pnpm dev
 
 - API: http://localhost:3000
 - Web: http://localhost:5173
+
+The root `.env` is shared across the workspace via `dotenv-cli`: `pnpm dev` loads `.env` at the root, `apps/api` (and any future `packages/agents` scripts) use `dotenv -e ../../.env -- ...`, and `apps/web` also reads `VITE_*` variables via `envDir: "../.."`.
 
 ## The agent (`packages/agents`)
 
