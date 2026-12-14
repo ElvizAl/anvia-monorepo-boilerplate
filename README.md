@@ -13,6 +13,8 @@ It provides three workspace packages ready to wire together: an agent package (`
 | `apps/web`        | React, Vite, Tailwind CSS, TanStack Router         |
 | `packages/agents` | `@anvia/core`, `@anvia/openai` (via OpenRouter)    |
 | `packages/db`     | Prisma ORM v7, PostgreSQL (`@prisma/adapter-pg`)   |
+| `packages/env`    | Zod server environment validation (`@anvia/env`)   |
+| `packages/shared` | Shared Zod schemas & types (`@anvia/shared`)       |
 | `packages/ui`     | shadcn/ui (`@base-ui/react`, Neutral, Tailwind v4) |
 | Code quality      | TypeScript, oxlint, oxfmt                          |
 
@@ -32,6 +34,13 @@ anvia-monorepo/
 │   │   │   └── schema.prisma Prisma schema
 │   │   ├── prisma.config.ts  Prisma v7 config
 │   │   └── src/              Prisma client & exports
+│   ├── env/                  Shared env validation (`@anvia/env`)
+│   │   └── src/
+│   │       └── index.ts      envSchema, env
+│   ├── shared/               Shared Zod schemas & types (`@anvia/shared`)
+│   │   └── src/
+│   │       ├── schemas/      Shared schemas (chat, common)
+│   │       └── index.ts      Barrel exports
 │   └── ui/                   Shared UI components (`@anvia/ui`, shadcn/ui Base UI + Neutral)
 │       └── src/
 │           ├── components/   shadcn/ui components

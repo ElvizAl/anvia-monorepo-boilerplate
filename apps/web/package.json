@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@anvia/shared": "workspace:*",
     "@anvia/ui": "workspace:*",
     "@tanstack/react-router": "^1.170.44",
     "react": "^19.3.0",

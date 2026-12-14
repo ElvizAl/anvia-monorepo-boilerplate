@@ -10,6 +10,8 @@
   },
   "dependencies": {
     "@anvia/db": "workspace:*",
+    "@anvia/env": "workspace:*",
+    "@anvia/shared": "workspace:*",
     "@hono/node-server": "^2.1.5",
     "@hono/zod-validator": "^0.9.1",
     "hono": "^4.13.13",
